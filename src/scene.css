@@ -1,0 +1,44 @@
+.labels {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.tag,
+.tip {
+  position: absolute;
+  padding: 7px 11px;
+  font-size: 12px;
+  color: var(--text);
+  font-weight: 580;
+  border-radius: 6px;
+  white-space: pre;
+}
+.tag {
+  transform: translate(-50%, -50%);
+  animation: appear 0.4s ease-out;
+}
+.tag[hidden] {
+  display: none;
+}
+.tag:hover {
+  color: var(--accent) !important;
+  border-color: var(--hot);
+}
+.tip {
+  pointer-events: none;
+  z-index: 2;
+  border-left: 3px solid var(--hot);
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+@media (max-height: 500px), (max-width: 640px) {
+  .tag {
+    font-size: 10px;
+    padding: 5px 7px;
+  }
+}
